@@ -1,0 +1,144 @@
+/* Design tokens */
+:root {
+  --bg: #f1f4f3;
+  --surface: #ffffff;
+  --ink: #102a27;
+  --muted: #4c6360;
+  --line: #cfdad7;
+  --accent: #0b6e63;
+  --accent-ink: #ffffff;
+  --signal: #e8590c;
+  --radius: 10px;
+  --max: 1040px;
+}
+:root[data-theme="dark"] {
+  --bg: #0d1b19;
+  --surface: #142624;
+  --ink: #e6f1ef;
+  --muted: #9bb5b1;
+  --line: #27403c;
+  --accent: #4fd1be;
+  --accent-ink: #062320;
+  --signal: #ff9a5c;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+h1, h2, h3, .brand, .btn, nav a, label, dt {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; z-index: 20; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px max(20px, calc((100% - var(--max)) / 2));
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 800; font-size: 1.3rem; text-decoration: none; color: var(--ink); letter-spacing: -0.02em; }
+.nav { display: flex; align-items: center; gap: 22px; }
+.nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.95rem; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a:hover, .nav a.active { color: var(--ink); border-bottom-color: var(--signal); }
+.theme-btn, .menu-btn {
+  font: 600 0.85rem "Bricolage Grotesque", system-ui, sans-serif;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+}
+.theme-btn:hover, .menu-btn:hover { border-color: var(--accent); }
+.menu-btn { display: none; }
+
+/* Layout */
+main, .footer { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+.section { padding: 72px 0 24px; }
+.section h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0 0 24px; letter-spacing: -0.02em; }
+
+/* Hero: the one memorable element is the oversized headline */
+.hero { padding: 88px 0 40px; }
+.hero-kicker { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; color: var(--signal); margin: 0 0 12px; }
+.hero h1 {
+  font-size: clamp(2.6rem, 7.5vw, 5.6rem);
+  line-height: 1.02; letter-spacing: -0.04em; font-weight: 800;
+  margin: 0 0 24px; max-width: 14ch;
+}
+.hero-sub { max-width: 52ch; color: var(--muted); font-size: 1.2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.btn {
+  display: inline-block; text-decoration: none; cursor: pointer;
+  font-weight: 600; font-size: 1rem; padding: 11px 22px;
+  border-radius: var(--radius); border: 2px solid var(--accent); color: var(--accent); background: transparent;
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn:hover { transform: translateY(-1px); }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
+.about-grid p { margin: 0 0 16px; max-width: 62ch; }
+.facts { margin: 0; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.facts div + div { margin-top: 14px; }
+.facts dt { font-weight: 600; font-size: 0.85rem; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; }
+
+/* Skills */
+.skills { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 40px; }
+.skills span { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; }
+.bar { height: 8px; background: var(--line); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width 1s ease; }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; }
+.project h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.project p { margin: 0 0 12px; }
+.project .stack { color: var(--muted); font-size: 0.9rem; margin-top: auto; }
+.project a { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; }
+
+/* Contact */
+.lead { max-width: 56ch; color: var(--muted); }
+form { max-width: 560px; }
+label { display: block; font-weight: 600; margin-top: 18px; }
+input, textarea {
+  width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+input.invalid, textarea.invalid { border-color: #c92a2a; }
+.error { color: #c92a2a; font-size: 0.9rem; min-height: 1.2em; margin: 4px 0 0; }
+:root[data-theme="dark"] .error, :root[data-theme="dark"] input.invalid { color: #ff8787; }
+form .btn { margin-top: 18px; }
+.form-status { margin-top: 14px; font-weight: 600; color: var(--accent); }
+
+.footer { margin-top: 72px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer p { margin: 0; font-size: 0.95rem; }
+
+/* Responsive */
+@media (max-width: 760px) {
+  .menu-btn { display: block; }
+  .nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: flex-start; gap: 14px;
+    padding: 18px 20px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .nav.open { display: flex; }
+  .about-grid, .skills { grid-template-columns: 1fr; }
+  .hero { padding-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bar i, .btn { transition: none; }
+}

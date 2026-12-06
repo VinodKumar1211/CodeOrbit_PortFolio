@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name | Full Stack Developer</title>
+  <meta name="description" content="Portfolio of a full stack developer: projects, skills and contact details." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top">YN</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu">Menu</button>
+    <nav id="nav" class="nav">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Switch light or dark theme">Dark mode</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="hero-kicker">Full stack developer, Bangalore</p>
+      <h1>I build web apps from the database to the button.</h1>
+      <p class="hero-sub">Hi, I'm <strong>Your Name</strong>. I design clean interfaces, write simple APIs and ship projects that work end to end.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About me</h2>
+      <div class="about-grid">
+        <div>
+        <p>I'm a computer science student who enjoys turning ideas into working software. During my Full Stack Development internship at CodeOrbit Tech I built a to-do app, a REST API, a login system and a complete expense tracker.</p>
+        <p>I like small, readable code, clear folder structures and interfaces that are easy to use on a phone. I'm currently learning databases and deployment.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Location</dt><dd>Bangalore, India</dd></div>
+          <div><dt>Focus</dt><dd>Web development</dd></div>
+          <div><dt>Status</dt><dd>Open to internships and junior roles</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <ul class="skills" id="skillList">
+        <li data-level="90"><span>HTML and CSS</span><div class="bar"><i></i></div></li>
+        <li data-level="80"><span>JavaScript</span><div class="bar"><i></i></div></li>
+        <li data-level="75"><span>Node.js and Express</span><div class="bar"><i></i></div></li>
+        <li data-level="65"><span>REST API design</span><div class="bar"><i></i></div></li>
+        <li data-level="60"><span>Git and GitHub</span><div class="bar"><i></i></div></li>
+        <li data-level="55"><span>JSON and databases</span><div class="bar"><i></i></div></li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>To-Do List App</h3>
+          <p>Add, edit, complete and delete tasks. Everything is saved in the browser with localStorage.</p>
+          <p class="stack">HTML, CSS, JavaScript</p>
+          <a href="https://github.com/your-username/CodeOrbit_TodoApp">View code</a>
+        </article>
+        <article class="project">
+          <h3>Notes REST API</h3>
+          <p>An Express API with endpoints to create, read, update and delete notes, tested with Postman.</p>
+          <p class="stack">Node.js, Express</p>
+          <a href="https://github.com/your-username/CodeOrbit_NotesAPI">View code</a>
+        </article>
+        <article class="project">
+          <h3>Authentication System</h3>
+          <p>Signup and login with hashed passwords and token-based sessions, plus a protected page.</p>
+          <p class="stack">Node.js, Express, crypto</p>
+          <a href="https://github.com/your-username/CodeOrbit_AuthApp">View code</a>
+        </article>
+        <article class="project">
+          <h3>Contacts Manager</h3>
+          <p>A full CRUD app with a search box, form validation and friendly error messages.</p>
+          <p class="stack">Express, Fetch API</p>
+          <a href="https://github.com/your-username/CodeOrbit_ContactsCRUD">View code</a>
+        </article>
+        <article class="project">
+          <h3>Expense Tracker</h3>
+          <p>An end-to-end app that records spending, filters by month and totals each category.</p>
+          <p class="stack">Frontend, API, JSON storage</p>
+          <a href="https://github.com/your-username/CodeOrbit_ExpenseTracker">View code</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p class="lead">Have an opportunity or a question? Send a message and I'll reply by email.</p>
+      <form id="contactForm" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+        <p class="error" data-for="name"></p>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+        <p class="error" data-for="email"></p>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <p class="error" data-for="message"></p>
+
+        <button class="btn primary" type="submit">Send message</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Your Name. Built during the CodeOrbit Tech internship.</p>
+    <p><a href="https://github.com/your-username">GitHub</a> &middot; <a href="https://linkedin.com/in/your-username">LinkedIn</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
